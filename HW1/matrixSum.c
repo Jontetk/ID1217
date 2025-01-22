@@ -55,6 +55,7 @@ double read_timer() {
 
 double start_time, end_time; /* start and end times */
 int size, stripSize;  /* assume size is multiple of numWorkers */
+
 int sums[MAXWORKERS]; /* partial sums */
 struct minMaxStruct{
   int value;
@@ -92,7 +93,7 @@ int main(int argc, char *argv[]) {
   /* initialize the matrix */
   for (i = 0; i < size; i++) {
 	  for (j = 0; j < size; j++) {
-          matrix[i][j] = rand()%99; //1;
+          matrix[i][j] = rand()%99;1;
 	  }
   }
 
@@ -137,8 +138,8 @@ void *Worker(void *arg) {
   /* sum values in my strip */
   
   total = 0;
-  for (i = first; i <= last; i++)
-    for (j = 0; j < size; j++)
+  for (i = first; i <= last; i++) {
+    for (j = 0; j < size; j++) {
       currentVal = matrix[i][j];
       total += currentVal;
       if (mins[myid].value > currentVal){
@@ -153,6 +154,8 @@ void *Worker(void *arg) {
         maxs[myid].index2 = j;
       }
   sums[myid] = total;
+    }
+  }
 
   
   Barrier();
@@ -165,10 +168,10 @@ void *Worker(void *arg) {
       total += sums[i];
 
       /*Get min & max */
-      if (max.value > maxs[i].value) {
+      if (max.value < maxs[i].value) {
         max = maxs[i];
       }
-      if (min.value < mins[i].value) {
+      if (min.value > mins[i].value) {
         min = mins[i];
       }
     }
