@@ -116,13 +116,14 @@ double matrixMedianCalc(int workers, int size)
 
 int main() {
   int size;
-  
-  for (int workers = 1; workers<=129; workers*=2) {
-    for(int j = 1; j<5;j++) {
-      size = (int)pow(10,j);
-      double singletime = matrixMedianCalc(1, size);
+  for(int j = 1; j<5;j++) {
+    size = (int)pow(10,j);
+    double singletime = matrixMedianCalc(1, size);
+    for (int workers = 1; workers<=129; workers*=2) {
       double multitme = matrixMedianCalc(workers, size);
-     printf("speedup: %g,seconds: %g, processors: %d,size: %d\n",singletime/multitme,multitme,workers, size);
+     //printf("speedup: %g,seconds: %g, processors: %d,size: %d\n",singletime/multitme,multitme,workers, size);
+
+     printf("%d, %d, %g, %g\n",size,workers,multitme,singletime/multitme);
     }
   }
 
