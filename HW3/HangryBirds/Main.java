@@ -15,7 +15,7 @@ public class Main {
         
         Dish dish = new Dish(wormCount);
         BabyBird[] babys = new BabyBird[birdCount];
-        ParentBird parent = new ParentBird(dish, dishEmpty, dishFull, dishLock,wormCount);
+        ParentBird parent = new ParentBird(dish, dishEmpty, dishFull, dishLock);
         parent.start();
         int num = 0;
         for (BabyBird bird:babys) {

@@ -9,17 +9,12 @@ public class ParentBird extends Thread {
     private Semaphore dishEmpty;
     private Semaphore dishFull;
     private Semaphore dishLock;
-    private int wormCount;
     
-    public ParentBird(Dish dish, Semaphore dishEmpty, Semaphore dishFull, Semaphore dishLock,int wormCount) {
+    public ParentBird(Dish dish, Semaphore dishEmpty, Semaphore dishFull, Semaphore dishLock) {
         this.dish = dish;
         this.dishEmpty = dishEmpty;
         this.dishFull = dishFull;
         this.dishLock = dishLock;
-        this.wormCount = wormCount;
-
-    
-
     }
     
 
@@ -28,7 +23,7 @@ public class ParentBird extends Thread {
     public void run() {
         try {
             while(true) {
-            dishEmpty.acquire(wormCount); // dish full so aquire lock to wait
+            dishEmpty.acquire(dish.getCapacity()); // dish full so aquire lock to wait
             
 
            
@@ -36,7 +31,7 @@ public class ParentBird extends Thread {
             dish.fill(); 
             System.out.println("GOT WORMS");
             dishLock.release();
-            dishFull.release(wormCount); 
+            dishFull.release(dish.getCapacity()); 
             }
         } catch (Exception e) {
             System.out.println(e);
