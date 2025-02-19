@@ -21,7 +21,7 @@ public class ParentBird extends Thread {
             while(true) {
            
             dish.fill(); 
-            System.out.println("GOT WORMS");
+
 
             }
         } catch (Exception e) {

@@ -39,12 +39,10 @@ public class Dish {
                 barrier.await();
                 synchronized (dishEmpty) {
                     dishEmpty.notify();
-                    System.out.println("Bird: " + String.valueOf(birdNumber) + " found empty plate and chirped");
                 }
-                synchronized(this) {
+                    System.out.println("Bird: " + String.valueOf(birdNumber) + " found empty plate and chirped");
                     barrier.await();
-                    this.wait();
-                }               
+     
             }
         }
         synchronized(this) {
@@ -63,14 +61,14 @@ public class Dish {
             barrier.await(); // ensures the parent ready before getting signal
             dishEmpty.wait();
         }
-            barrier.await();
+           
             synchronized(this) {
             for (Worm worm : wormArray) {
                 worm = new Worm();
             }
             this.index = capacity - 1;
-     
-            this.notifyAll();
+            System.out.println("GOT WORMS");
+            barrier.await();
         }
         }
 
