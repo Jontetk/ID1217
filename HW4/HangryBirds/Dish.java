@@ -36,19 +36,19 @@ public class Dish {
         synchronized (birdWait) {
 
             if (this.isEmpty()) {
-                barrier.await();
+                barrier.await(); // ensures the parent ready before getting signal
                 synchronized (dishEmpty) {
                     dishEmpty.notify();
                 }
                     System.out.println("Bird: " + String.valueOf(birdNumber) + " found empty plate and chirped");
-                    barrier.await();
+                    barrier.await(); // gets signalled so that it can keep eating
      
             }
         }
         synchronized(this) {
-        currWorm = wormArray[index];
-        wormArray[index--] = null;
-        System.out.println("Bird: "+ String.valueOf(birdNumber) + " has eaten a worm, it has eaten " + String.valueOf(eatenTimes)); // debug print
+            currWorm = wormArray[index];
+            wormArray[index--] = null;
+            System.out.println("Bird: "+ String.valueOf(birdNumber) + " has eaten a worm, it has eaten " + String.valueOf(eatenTimes)); // debug print
         }
         return currWorm;
 
@@ -68,8 +68,8 @@ public class Dish {
             }
             this.index = capacity - 1;
             System.out.println("GOT WORMS");
-            barrier.await();
-        }
+            barrier.await(); // Signal to bird that it can keep eating
+            }
         }
 
 
