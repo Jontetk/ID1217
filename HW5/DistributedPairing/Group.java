@@ -1,3 +1,5 @@
+package DistributedPairing;
+
 public class Group {
     private int[] group;
     private int groupIndex = 0;
